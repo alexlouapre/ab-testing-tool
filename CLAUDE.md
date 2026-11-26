@@ -138,7 +138,6 @@ Le message de commit doit inclure le `test-id` et la liste des variantes (ex: `D
 
 | Test | Declare le | Variantes | URLs | Statut |
 |---|---|---|---|---|
-| `rentree-26-v2` | 2026-09-18 | A, B | A: `info.poppins.io/rentree-26-bofu-dir` · B: `info.poppins.io/rentree-26-bofu-tf` | **actif depuis le 2026-09-21** |
 | `bascule-maison` | 2026-11-05 | A (poids 1), B (poids 1) | A: `info.poppins.io/asu-2-bm-a` (Typeform) · B: `info.poppins.io/asu-2-bm-b` (questionnaire maison `start.poppins.io`) | **actif depuis le 2026-11-05 vers 20 h** (95 % / 5 %, puis 90 % / 10 % depuis le 06/11 vers 17 h 20, puis 80 % / 20 % depuis le 09/11 a 17 h 27, puis 70 % / 30 % depuis le 10/11 a 15 h 25, puis 60 % / 40 % depuis le 11/11 a 10 h 32, puis 50 % / 50 % depuis le 12/11 vers 8 h 50) |
 | `yt-maison` | 2026-11-09 | A (poids 1), B (poids 1) | A: `info.poppins.io/asu-2-yt-a` (Typeform V5) · B: `info.poppins.io/asu-2-yt-b` (questionnaire maison `start.poppins.io/?from=asu-2-yt-b`) | **actif depuis le 2026-11-09 vers 18 h 05** (entree Custom Code `Split yt-maison`, Start of `<head>`, page `/asu-2-yt` ; `verify-live` tout conforme a 18 h 13 ; compteurs remis a zero a 18 h 14, releve juste avant : 2 tirages, 1 arrivee B, 0 clic). **Lecture faite le 12/11 : critere rempli** (7 parcours maison sur 7 ranges `YouTube Ads`, aucun en Meta ni sans source). **Part maison conservee a 50 %** (decision de Hugo du 12/11), sans date de fin. Reste : reponse d'Alex (tri par source dans son tableau de bord). But : verifier que le tableau de bord du maison range les parcours YouTube a part de Meta, pas mesurer un ecart. Une semaine. Snippet `split-api/scripts/split-redirect-yt-maison.js` ; cadrage `CADRAGE_SPLIT_YOUTUBE_2026-11-09.md` |
 
@@ -178,6 +177,8 @@ Le message de commit doit inclure le `test-id` et la liste des variantes (ex: `D
 
 Premiere remise a zero le 05/11/2026 a 20 h 33 (decision de Hugo, `POST /api/reset`) : les chiffres du tableau partent de la. Releve juste avant : A 293 visites et 7 clics, B 15 visites et 9 clics (dont 2 clics de verification de Claude cote B, 1 cote A). **Toute modification de `override-cta.tsx` se recopie a la main dans `Split_CTA_Tracker`, puis Publish.**
 
+**`rentree-26-v2` arrete le 26/11/2026 vers 11 h 16** (decision de Hugo) : plus de trafic depuis le 24/10 (environ 240 visites par jour et par bras jusqu'au 09/10, puis 0 a 4 par jour). Bras **B epingle** (`forcedVariant: "B"`, reco du point d'etape du 12/10, jamais tranchee). Stats finales : A 5 069 visites, 274 clics ; B 5 069 visites, 306 clics. **Reste a faire dans Framer** : desactiver l'entree Custom Code `Split rentree-26-v2` sur `rentree-26-bofu`, puis Publish (`sp-26` est deja en brouillon). Le paragraphe ci-dessous garde l'historique du montage.
+
 ⚠️ **`rentree-26-v2` est le premier test a poser le MEME snippet sur DEUX pages d'entree** : `info.poppins.io/rentree-26-bofu` et `info.poppins.io/sp-26`. Les deux campagnes Meta convergent vers le meme test sans que leurs URL d'ads changent. Le chainage a ete ecarte : il ajoutait un chargement sur du mobile in-app, un point de panne, et le risque qu'une redirection Framer cote serveur perde la query string donc le `fbclid`.
 
 Snippet archive dans `split-api/scripts/split-redirect-rentree-26-v2.js`, pose sous le nom d'entree Custom Code `Split rentree-26-v2`. Motif `ptf-perso` et non le template : aucun bras n'est la page d'entree.
@@ -188,7 +189,7 @@ Snippet archive dans `split-api/scripts/split-redirect-rentree-26-v2.js`, pose s
 
 Verifications de mise en ligne passees le 2026-09-21 : redirection sur les deux entrees, cookie pose, `fbclid` et UTM conserves jusqu'a la page de bras, et **clic compte sur les deux bras**. Ce dernier point valide le correctif `SPLIT_CTA_RE` du 2026-09-18 : c'est exactement ce qui etait casse sur `sp-26-dir` en juin, reste a 0,25 % de CTR pendant tout le test sans diagnostic.
 
-Contexte complet : `POPPINS_GROWTH/PROJET_Roadmap_C3_2026/PROJET_Personnalisation_Funnel_Ads_LP/SOUS_CHANTIERS/RENTREE_26_V2/`.
+Contexte complet : `POPPINS_GROWTH/PROJET_Roadmap_C3_2026/PROJET_Amelioration_Funnel_LP/SOUS_CHANTIERS/RENTREE_26_V2/`.
 
 Avant le 2026-09-18 : aucun test actif depuis le 2026-08-31.
 

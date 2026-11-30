@@ -68,12 +68,22 @@ const repoRe = regexSource(repoTracker);
 for (const v of test.variants) {
   const html = await get(v.url);
   const pagePath = new URL(v.url).pathname;
-  const trackerUrl = (html.match(/https:\/\/[^"']*Split_CTA_Tracker[^"']*\.mjs/) || [])[0];
-  if (!trackerUrl) {
+  // Framer may publish the tracker under its own name (Split_CTA_Tracker.*.mjs) or bundle it into a shared
+  // chunk (shared.*.mjs, seen on 30/11/2026 once 26 pages used it): look for its code in every module of the page.
+  let tracker = null;
+  const named = (html.match(/https:\/\/[^"']*Split_CTA_Tracker[^"']*\.mjs/) || [])[0];
+  const modules = named ? [named] : [...new Set(html.match(/https:\/\/framerusercontent\.com\/sites\/[^"')\s]*\.mjs/g) || [])];
+  for (const url of modules) {
+    const code = await get(url);
+    if (code.includes("split-api-one.vercel.app/api/track")) {
+      tracker = code;
+      break;
+    }
+  }
+  if (!tracker) {
     ko(`${pagePath} : compteur Split_CTA_Tracker absent de la page`);
     continue;
   }
-  const tracker = await get(trackerUrl);
   const liveRe = (tracker.match(/\/poppins\\\.io\\\/\(\?:[^,]*?\/i/) || [])[0];
   if (liveRe && repoRe && liveRe === repoRe) ok(`${pagePath} : regex des clics identique au depot`);
   else ko(`${pagePath} : regex des clics du compteur publie differente de override-cta.tsx (recopier dans Split_CTA_Tracker, puis Publish)`);

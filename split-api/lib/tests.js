@@ -68,4 +68,96 @@ export const TESTS = {
       { id: "B", url: "https://info.poppins.io/asu-2-yt-b", weight: 1 },
     ],
   },
+  // Extension de l'A/B Typeform contre questionnaire maison aux pages Framer (decision de Hugo du 30/11/2026),
+  // meme montage que yt-maison : un test par page d'entree, A = Typeform en premier (le kill switch y renvoie),
+  // B = maison (start.poppins.io/?from=<page>-b), 50/50. Memes poids dans scripts/split-redirect-<test>.js.
+  // Plan : PROJET_Test_Eligibilite_Inhouse/07_PLANNING/EXTENSION_AB_AUTRES_CANAUX_30-11-2026.md.
+  "tt-maison": {
+    // TikTok. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-tt",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-tt-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-tt-b", weight: 1 },
+    ],
+  },
+  "nat-maison": {
+    // Google nat. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-nat",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-nat-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-nat-b", weight: 1 },
+    ],
+  },
+  "gs-ag3-maison": {
+    // Google gs-ag3. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs-ag3",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs-ag3-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs-ag3-b", weight: 1 },
+    ],
+  },
+  "gs1-maison": {
+    // Google gs1. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs1",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs1-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs1-b", weight: 1 },
+    ],
+  },
+  "gpm-maison": {
+    // Google gpm. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gpm",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gpm-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gpm-b", weight: 1 },
+    ],
+  },
+  "gs-ag4-maison": {
+    // Google gs-ag4. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs-ag4",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs-ag4-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs-ag4-b", weight: 1 },
+    ],
+  },
+  "gs-ag2-maison": {
+    // Google gs-ag2. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs-ag2",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs-ag2-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs-ag2-b", weight: 1 },
+    ],
+  },
+  "gs-ag5-maison": {
+    // Google gs-ag5. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs-ag5",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs-ag5-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs-ag5-b", weight: 1 },
+    ],
+  },
+  "gs-ag1-maison": {
+    // Google gs-ag1. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/asu-2-gs-ag1",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/asu-2-gs-ag1-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/asu-2-gs-ag1-b", weight: 1 },
+    ],
+  },
+  "home-elig-maison": {
+    // home-eligibilite. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/home-eligibilite",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/home-eligibilite-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/home-eligibilite-b", weight: 1 },
+    ],
+  },
+  "rtg-maison": {
+    // Retargeting rtg-1. Entry page carrying the snippet (read by scripts/verify-live.mjs).
+    entry: "https://info.poppins.io/rtg-1",
+    variants: [
+      { id: "A", url: "https://info.poppins.io/rtg-1-a", weight: 1 },
+      { id: "B", url: "https://info.poppins.io/rtg-1-b", weight: 1 },
+    ],
+  },
 };

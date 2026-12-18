@@ -1,0 +1,18 @@
+Relevé des compteurs de l'outil de split juste avant la bascule à 100 % maison
+18/12/2026 à 15 h 14 (heure de Paris). Format par bras : tirages / arrivées (vue) / clics / secours.
+
+bascule-maison   A 68 631 / 70 275 / 8 746 / 3 045   B 55 382 / 56 681 / 7 240 / 2 355
+yt-maison        A 12 815 / 11 324 / 881 / 578       B 12 814 / 11 383 / 939 / 595
+tt-maison        A 2 825 / 3 164 / 175 / 120         B 2 825 / 3 116 / 131 / 131
+nat-maison       A 2 / 4 / 2 / 0                     B 2 / 1 / 0 / 0
+gs-ag3-maison    A 371 / 390 / 90 / 21               B 371 / 400 / 104 / 18
+gs1-maison       A 578 / 641 / 200 / 32              B 578 / 677 / 225 / 37
+gpm-maison       A 2 176 / 2 137 / 321 / 100         B 2 175 / 2 066 / 346 / 86
+gs-ag4-maison    A 496 / 529 / 108 / 20              B 496 / 525 / 120 / 24
+gs-ag2-maison    A 523 / 568 / 168 / 41              B 522 / 570 / 161 / 44
+gs-ag5-maison    A 655 / 723 / 184 / 21              B 655 / 708 / 196 / 25
+gs-ag1-maison    A 148 / 128 / 23 / 4                B 148 / 132 / 26 / 5
+home-elig-maison A 2 315 / 2 854 / 1 766 / 113       B 2 315 / 2 820 / 1 727 / 115
+rtg-maison       A 1 686 / 1 409 / 99 / 84           B 1 685 / 1 422 / 101 / 116
+
+Ces chiffres sont ceux à retenir : après la bascule, les cookies split_* restants (30 jours) font encore monter les clics.
